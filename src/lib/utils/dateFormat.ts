@@ -11,17 +11,17 @@ export function normalizeFrequency(raw: string): string {
   // 既にショートコードの場合はそのまま返す
   if (['CY', 'FY', 'CH', 'FH', 'Q', 'M', 'W', 'D'].includes(upper)) return upper;
 
-  // フルネームからショートコードへのマッピング
-  if (upper.includes('CALENDAR') && upper.includes('YEAR')) return 'CY';
-  if (upper.includes('FISCAL') && upper.includes('YEAR')) return 'FY';
+  // フルネームからショートコードへのマッピング（HALF含む条件を先に判定）
   if (upper.includes('CALENDAR') && upper.includes('HALF')) return 'CH';
   if (upper.includes('FISCAL') && upper.includes('HALF')) return 'FH';
+  if (upper.includes('CALENDAR') && upper.includes('YEAR')) return 'CY';
+  if (upper.includes('FISCAL') && upper.includes('YEAR')) return 'FY';
   if (upper.includes('QUARTER')) return 'Q';
   if (upper.includes('MONTH')) return 'M';
   if (upper.includes('WEEK')) return 'W';
   if (upper.includes('DAI') || upper.includes('DAILY')) return 'D';
+  if (upper.includes('SEMI')) return 'CH'; // SEMIANNUALもここでキャッチ（ANNUALより先に判定）
   if (upper.includes('ANNUAL') || upper.includes('YEARLY')) return 'CY';
-  if (upper.includes('SEMI')) return 'CH';
 
   return raw;
 }
